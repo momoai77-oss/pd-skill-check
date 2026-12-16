@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>제작팀 역량·업무범위 진단 2026</title>
+<style>
+:root{
+  --bg:#f5f4f0; --card:#fff; --ink:#1b1d21; --sub:#5d6169; --mute:#8b8f97; --line:#e4e2dc; --soft:#efede7;
+  --acc:#1f5eff; --accs:#e8eeff; --ok:#11845b; --oks:#e5f4ec; --warn:#b86e00; --warns:#fff3dc; --bad:#c2352b; --bads:#fde9e7;
+  --l0:#eceae4; --l1:#dfe7fb; --l2:#bccdf6; --l3:#7e9cf0; --l4:#3e68e6; --l5:#1d3fae;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 120px}
+.top{position:sticky;top:0;z-index:20;background:rgba(245,244,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.top .t{font-weight:700;font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .t small{font-weight:500;color:var(--sub);margin-left:6px}
+.sv{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.sv.err{color:var(--bad);font-weight:600}
+.sv.ok{color:var(--ok)}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:3px;background:var(--acc);transition:width .3s}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:#c9c6bd}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.p:hover{filter:brightness(1.07)}
+.btn.s{padding:5px 10px;font-size:13px}
+.btn.g{background:transparent;border-color:transparent;color:var(--sub)}
+.btn:disabled{opacity:.5;cursor:default}
+h1{font-size:24px;margin:26px 0 6px;letter-spacing:-.4px}
+h2{font-size:18px;margin:0 0 4px;letter-spacing:-.2px}
+.lead{color:var(--sub);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.sec{margin-top:26px}
+.sec>.hd{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+.sec>.hd .n{font-size:12px;font-weight:700;color:var(--acc);background:var(--accs);border-radius:6px;padding:1px 7px}
+.sec>.ds{color:var(--sub);font-size:13.5px;margin:0 0 10px}
+.note{font-size:13px;color:var(--sub);background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0}
+.note b{color:var(--ink)}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12.5px}
+.legend div{background:var(--soft);border-radius:8px;padding:6px 8px;line-height:1.35}
+.legend b{display:block;font-size:13px}
+@media(max-width:620px){.legend{grid-template-columns:1fr 1fr}}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--soft)}
+.row:first-child{border-top:0}
+.row .q{flex:1;min-width:0;font-size:14.5px}
+.row .q small{display:block;color:var(--mute);font-size:12px}
+@media(max-width:620px){.row{flex-direction:column;align-items:stretch;gap:6px}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;flex-shrink:0}
+.seg button{border:0;border-left:1px solid var(--line);background:#fff;padding:6px 0;min-width:40px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--sub)}
+.seg button:first-child{border-left:0}
+.seg button.na{min-width:58px;font-weight:500;font-size:12.5px}
+.seg button:hover{background:var(--soft)}
+.seg button.on{background:var(--acc);color:#fff}
+.seg button.on.na{background:#6d717a}
+.seg.fq button{min-width:58px}
+@media(max-width:620px){.seg{display:flex}.seg button{flex:1;min-width:0}}
+.miss{outline:2px solid var(--bad);outline-offset:3px;border-radius:9px}
+.role{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+.role .rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.role .rn{flex:1;min-width:180px;font-weight:700}
+.role .rn small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.role .det{margin-top:10px;border-top:1px dashed var(--line);padding-top:4px}
+.role .det .row .q{font-size:14px}
+.role .fqr{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+.spt{border-top:1px solid var(--soft)}.spt:first-child{border-top:0}.spt .row{border-top:0}
+.tk{flex-wrap:wrap;gap:6px;align-items:center;padding:0 0 12px}
+.tk span{font-size:12.5px;color:var(--sub);margin-right:4px}
+.tk button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--sub)}
+.tk button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer;white-space:nowrap}
+.chk input{width:17px;height:17px;accent-color:var(--acc)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+label.f small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=number],textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff}
+textarea{min-height:72px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accs);border-color:var(--acc)}
+.sub{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:20}
+.sub .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sub .m{flex:1;font-size:13px;color:var(--sub)}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--soft);color:var(--sub);white-space:nowrap}
+.pill.ok{background:var(--oks);color:var(--ok)}
+.pill.w{background:var(--warns);color:var(--warn)}
+.pill.no{background:var(--bads);color:var(--bad)}
+.list .it{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--soft)}
+.list .it:first-child{border-top:0}
+.list .it .nm{flex:1;font-weight:700}
+.list .it .nm small{font-weight:400;color:var(--mute);margin-left:6px}
+.ref{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;margin:6px 0 0}
+.ref span{background:var(--soft);border-radius:6px;padding:2px 8px;color:var(--sub)}
+.ref span b{color:var(--ink)}
+.ref span.r1{background:#f1ecff}
+.tog{font-size:12.5px;color:var(--acc);background:none;border:0;padding:4px 0;cursor:pointer}
+.ro{font-size:13px;color:var(--sub);margin-top:6px}
+.ro .row{padding:6px 0}
+.ro .v{font-weight:700;color:var(--ink);min-width:54px;text-align:right}
+.why{margin-top:8px}
+.tabs{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--sub)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+table.t{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+table.t th,table.t td{border-bottom:1px solid var(--soft);padding:8px 8px;text-align:left;white-space:nowrap}
+table.t th{font-size:12px;color:var(--mute);font-weight:600}
+table.t td.c,table.t th.c{text-align:center}
+table.sx td{white-space:normal;min-width:92px;vertical-align:top;font-size:12.5px}table.sx .nm2{color:var(--sub);font-size:12px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mx td.c,.mx th.c{padding:6px 2px}
+.mx th.c{font-size:11.5px}
+.lv{display:inline-block;min-width:26px;padding:2px 0;border-radius:6px;font-weight:700;text-align:center;font-size:12.5px}
+.lv0{background:var(--l0);color:#9a9890}.lv1{background:var(--l1);color:#38518f}.lv2{background:var(--l2);color:#243f86}.lv3{background:var(--l3);color:#fff}.lv4{background:var(--l4);color:#fff}.lv5{background:var(--l5);color:#fff}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.empty{color:var(--mute);font-size:13.5px;padding:8px 0}
+
+/* ---------- 리포트 (A4 1장) ---------- */
+.rp-tools{display:flex;gap:8px;align-items:center;margin:16px 0;flex-wrap:wrap}
+.page{background:#fff;width:210mm;height:297mm;overflow:hidden;margin:0 auto 18px;padding:11mm 13mm 15mm;box-shadow:0 2px 14px rgba(0,0,0,.08);font-size:10.5pt;line-height:1.45;color:#1b1d21;position:relative}
+.pscale{overflow-x:auto}
+.page .rg{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}
+.page .rr{display:flex;align-items:center;gap:1.6mm;border-bottom:1px solid #efede7;padding:1.1mm 0;font-size:8.8pt}
+.page .rr .rn2{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page .rr .rv{width:3mm;text-align:center}
+.page .rr .rt{font-size:7.4pt;color:#8b8f97;width:13mm;text-align:right}
+.page .whys{margin-top:1.6mm;font-size:8pt;color:#5d6169;line-height:1.45}
+.page .whys b{color:#1b1d21}
+.page .spl{font-size:8.3pt;color:#5d6169;line-height:1.5}.page .spl b{color:#1b1d21}
+.page .kv{font-size:8.3pt;color:#5d6169;margin-top:1.6mm}
+.page .kv b{color:#1b1d21;margin-right:1mm}
+.page .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1b1d21;padding-bottom:7px}
+.page .ph .k{font-size:8.5pt;letter-spacing:.08em;color:#6a6e76;font-weight:700}
+.page .ph .nm{font-size:20pt;font-weight:800;letter-spacing:-.5px;line-height:1.15}
+.page .ph .nm small{font-size:11pt;font-weight:600;color:#5d6169;margin-left:8px}
+.page .ph .meta{text-align:right;font-size:8.5pt;color:#5d6169;line-height:1.5}
+.page .ov{display:grid;grid-template-columns:42mm 1fr;gap:6mm;margin-top:5mm;align-items:center}
+.page .score{border:1px solid #d9d6ce;border-radius:3mm;padding:3.5mm;text-align:center}
+.page .score .v{font-size:26pt;font-weight:800;line-height:1}
+.page .score .v small{font-size:10pt;color:#8b8f97;font-weight:600}
+.page .score .l{font-size:9pt;font-weight:700;margin-top:1.5mm;color:#1f5eff}
+.page .score .x{font-size:7.5pt;color:#8b8f97;margin-top:1mm}
+.page .ar{display:grid;grid-template-columns:24mm 1fr 15mm;gap:1.3mm 3mm;align-items:center;font-size:9pt}
+.page .ar .b{height:2.6mm;background:#eceae4;border-radius:2mm;overflow:hidden}
+.page .ar .b i{display:block;height:100%;background:#1f5eff}
+.page .ar .n{text-align:right;font-weight:700}
+.page .ar .n small{color:#8b8f97;font-weight:500}
+.page h3{font-size:10.5pt;margin:5mm 0 2mm;padding-left:2.4mm;border-left:3px solid #1f5eff;line-height:1.2}
+.page h3 small{font-weight:500;color:#8b8f97;font-size:8.5pt;margin-left:4px}
+.page table{width:100%;border-collapse:collapse;font-size:9pt}
+.page th{font-size:7.8pt;color:#8b8f97;font-weight:600;text-align:left;border-bottom:1px solid #d9d6ce;padding:1.2mm 1.5mm}
+.page td{border-bottom:1px solid #efede7;padding:1.25mm 1.5mm;vertical-align:middle}
+.page td.c,.page th.c{text-align:center}
+.dots{display:inline-flex;gap:1mm;vertical-align:middle}
+.dots i{width:2.6mm;height:2.6mm;border-radius:50%;background:#e2dfd7}
+.dots i.on{background:#1f5eff}
+.jud{font-size:8pt;font-weight:700;border-radius:2mm;padding:.4mm 1.8mm;white-space:nowrap}
+.j5,.j4{background:#e5f4ec;color:#11845b}.j3{background:#e8eeff;color:#1f5eff}.j2{background:#fff3dc;color:#b86e00}.j1{background:#f3f1ec;color:#6a6e76}
+.page .tw{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.page .chips{display:flex;flex-wrap:wrap;gap:1.3mm;font-size:8.6pt}
+.page .chips span{border:1px solid #e0ddd5;border-radius:1.6mm;padding:.3mm 1.8mm}
+.page .chips span b{color:#1f5eff}
+.page .none{font-size:8.5pt;color:#8b8f97}
+.page .box{border:1px solid #e0ddd5;border-radius:2mm;padding:2.2mm 3mm;font-size:9pt;min-height:11mm;white-space:pre-wrap}
+.page .box .lb{display:block;font-size:7.8pt;color:#8b8f97;font-weight:700;margin-bottom:.6mm}
+.page .ft{position:absolute;left:13mm;right:13mm;bottom:8mm;font-size:7.5pt;color:#8b8f97;border-top:1px solid #e0ddd5;padding-top:2mm;display:flex;justify-content:space-between}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff}
+  .noprint,.top,.sub,.tabs,.rp-tools{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .page{box-shadow:none;margin:0;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><p class="lead" style="padding-top:60px">불러오는 중…</p></div></div>
+<script>
+// ── 설정: 구글 앱스 스크립트 웹 앱 주소 (배포 → 배포 관리 → 웹 앱 URL, …/exec 로 끝남) ──
+var EXEC_URL = '';
+
+var KEY = new URLSearchParams(location.search).get('k') || '';
+function api(action, payload){
+  return fetch(EXEC_URL, { method:'POST', credentials:'omit', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action: action, k: KEY }, payload || {})) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) { if (!r.ok) throw new Error(r.error || '알 수 없는 오류'); return r.data; });
+}
+function bootFail(m){ document.getElementById('app').innerHTML = '<div class="wrap"><h1>열 수 없어요</h1><p class="lead">' + String(m).replace(/[&<>]/g, '') + '</p></div>'; }
+if (!EXEC_URL) bootFail('관리자 설정이 아직 끝나지 않았어요 (EXEC_URL).');
+else if (!KEY) bootFail('받은 개인 링크를 그대로 열어 주세요.');
+else fetch(EXEC_URL + '?api=load&k=' + encodeURIComponent(KEY), { credentials:'omit' })
+  .then(function (r) { return r.json(); })
+  .then(function (r) { if (!r.ok) throw new Error(r.error); start(r.data); })
+  .catch(function (e) { bootFail('불러오지 못했어요: ' + (e && e.message || e)); });
+
+function start(BOOT){
+const B = BOOT, ME = B.me, BK = B.bank;
+const LVL = [[1,'기초 학습','배우는 중, 혼자 수행은 어려움'],[2,'보조 수행','지시·도움을 받으면 가능'],[3,'독립 수행','일반적인 상황은 혼자 가능'],[4,'숙련 수행','복잡·돌발 상황도 해결, 남을 도움'],[5,'전문가','기준을 만들고 가르치는 수준']];
+const LVN = {0:'경험 없음',1:'기초',2:'보조',3:'독립',4:'숙련',5:'전문가'};
+const STG = {self:'본인 평가', r1:'1차 평가 (파트장)', r2:'2차 평가 (팀장)'};
+const SELF_DEF = () => ({info:{},lv:{},fq:{},it:{},sp:{},spf:{},st:{},tl:{},sx:{},txt:{}});
+const EV_DEF = () => ({lv:{},why:{},sec:{},cm:{}});
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app = document.getElementById('app');
+const isNum = x => typeof x === 'number' && !isNaN(x);
+const fmt = (x, d) => x == null || isNaN(x) ? '–' : (Math.round(x * Math.pow(10, d == null ? 1 : d)) / Math.pow(10, d == null ? 1 : d)).toFixed(d == null ? 1 : d);
+
+/* ---------- 폼 상태 ---------- */
+const forms = {};
+function mkForm(target, stage, src, def){
+  const d = Object.assign(def(), (src && src.data) || {});
+  Object.keys(def()).forEach(k => { if (typeof d[k] !== 'object' || d[k] === null) d[k] = {}; });
+  return { target: target, stage: stage, data: d, status: src ? src.status : '', saved: src ? src.saved : '', submitted: src ? src.submitted : '', dirty:false, busy:false, again:false, timer:null, tried:false };
+}
+if (ME.self) forms.self = mkForm(ME.name, 'self', B.mySelf, SELF_DEF);
+B.targets.forEach(t => { forms[t.stage + ':' + t.person.name] = mkForm(t.person.name, t.stage, t.mine, EV_DEF); });
+const tgt = name => B.targets.find(t => t.person.name === name);
+
+function getP(o, p){ return p.split('.').reduce((a, k) => a == null ? undefined : a[k], o); }
+function setP(o, p, v){ const ks = p.split('.'); let a = o; for (let i = 0; i < ks.length - 1; i++){ if (typeof a[ks[i]] !== 'object' || a[ks[i]] === null) a[ks[i]] = {}; a = a[ks[i]]; } if (v === undefined || v === '') delete a[ks[ks.length-1]]; else a[ks[ks.length-1]] = v; }
+
+/* ---------- 저장 ---------- */
+let curFk = null;
+function svText(f){
+  if (f.err) return '<span class="sv err">저장 실패 · 다시 시도 중</span>';
+  if (f.busy || f.dirty) return '<span class="sv">저장 중…</span>';
+  if (f.saved) return '<span class="sv ok">저장됨 ' + esc(String(f.saved).slice(11,16)) + '</span>';
+  return '<span class="sv">자동 저장</span>';
+}
+function paintSv(){ const f = forms[curFk]; const el = document.getElementById('sv'); if (f && el) el.innerHTML = svText(f); }
+function queue(fk){ const f = forms[fk]; f.dirty = true; clearTimeout(f.timer); f.timer = setTimeout(() => save(fk, false), 1200); paintSv(); }
+function save(fk, submit){
+  const f = forms[fk]; clearTimeout(f.timer);
+  if (f.busy){ f.again = true; if (submit) f.wantSubmit = true; return f.pending; }
+  f.busy = true; f.dirty = false; paintSv();
+  f.pending = new Promise((res, rej) => {
+    api('save', { target: f.target, stage: f.stage, data: f.data, submit: !!submit }).then(r => {
+      f.busy = false; f.err = false; f.status = r.status; f.saved = r.saved; f.submitted = r.submitted;
+      if (r.summary && B.summaries){ const i = B.summaries.findIndex(s => s.name === r.summary.name); if (i >= 0) B.summaries[i] = r.summary; }
+      const t = tgt(f.target); if (t) t.mine = {status:r.status, saved:r.saved, submitted:r.submitted, data:f.data};
+      if (fk === 'self') B.mySelf = {status:r.status, saved:r.saved, submitted:r.submitted, data:f.data};
+      paintSv();
+      if (f.again){ const s = f.wantSubmit; f.again = false; f.wantSubmit = false; save(fk, s).then(res, rej); } else res(r);
+    }).catch(e => {
+      f.busy = false; f.dirty = true; f.err = true; paintSv();
+      if (!submit) f.timer = setTimeout(() => save(fk, false), 5000);
+      rej(e);
+    });
+  });
+  return f.pending;
+}
+window.addEventListener('beforeunload', e => { if (Object.values(forms).some(f => f.dirty || f.busy)){ e.preventDefault(); e.returnValue = ''; } });
+function toast(m){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+
+/* ---------- 공통 UI ---------- */
+function seg(fk, path, val, opts, cls){
+  return '<div class="seg ' + (cls || '') + '" id="g-' + path.replace(/\./g,'-') + '">' + opts.map(o =>
+    '<button type="button" class="' + (o[2] || '') + (val === o[0] ? ' on' : '') + '" data-fk="' + fk + '" data-p="' + path + '" data-v="' + o[0] + '" title="' + esc(o[3] || '') + '">' + esc(o[1]) + '</button>').join('') + '</div>';
+}
+const OPT_ROLE = [[0,'없음','na','해볼 기회가 없었음']].concat(LVL.map(l => [l[0], String(l[0]), '', l[1] + ' — ' + l[2]]));
+const OPT_ITEM = LVL.map(l => [l[0], String(l[0]), '', l[1] + ' — ' + l[2]]).concat([[0,'미경험','na','경험·근거가 없음 (감점 아님)']]);
+const OPT_FQ = [['주력','주력'],['자주','자주'],['가끔','가끔']];
+function legend(){
+  return '<div class="legend">' + LVL.map(l => '<div><b>' + l[0] + ' ' + l[1] + '</b>' + l[2] + '</div>').join('') +
+    '<div><b>없음 · 미경험</b>기회가 없었음. 낮은 점수가 아니에요</div></div>';
+}
+function lvBadge(v){ return v == null ? '<span class="lv" style="color:#bbb">–</span>' : '<span class="lv lv' + Math.round(v) + '">' + (v === 0 ? '–' : (Number.isInteger(v) ? v : fmt(v))) + '</span>'; }
+function pill(st, none){ return st === '제출' ? '<span class="pill ok">제출</span>' : st ? '<span class="pill w">' + esc(st) + '</span>' : '<span class="pill no">' + (none || '미작성') + '</span>'; }
+function topbar(title, sub, back, fk){
+  curFk = fk || null;
+  return '<div class="top"><div class="in">' + (back ? '<button class="btn g s" data-go="home">← 목록</button>' : '') +
+    '<div class="t">' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div>' +
+    (fk ? '<span id="sv">' + svText(forms[fk]) + '</span>' : '') + '</div>' + (fk ? '<div class="bar"><i id="prog" style="width:0"></i></div>' : '') + '</div>';
+}
+const hasHome = B.admin || B.targets.length > 0;
+
+/* ---------- 본인 평가 ---------- */
+function selfReq(){
+  const d = forms.self.data, bk = BK[ME.domain], out = [];
+  bk.roles.forEach(r => {
+    out.push(['g-lv-' + r.id, isNum(d.lv[r.id])]);
+    if (d.lv[r.id] >= 1) out.push(['g-fq-' + r.id, !!d.fq[r.id]]);
+    if (d.lv[r.id] >= 1 || r.always) r.items.forEach(it => out.push(['g-it-' + it[0], isNum(d.it[it[0]])]));
+  });
+  bk.sections.forEach(s => s.items.forEach(it => out.push(['g-it-' + it[0], isNum(d.it[it[0]])])));
+  out.push(['g-txt-best1', !!(d.txt.best1 || '').trim()]);
+  return out;
+}
+function renderSelf(){
+  const f = forms.self, d = f.data, bk = BK[ME.domain];
+  let h = topbar(ME.name + ' · 본인 평가', bk.label, hasHome, 'self') + '<div class="wrap">';
+  h += '<h1>' + esc(ME.name) + '님의 역량·업무 범위 진단</h1><p class="lead">' + esc(ME.part) + ' · ' + esc(bk.label) + ' · 평가 기간 ' + esc(B.period) + '</p>';
+  h += '<div class="card"><b>이렇게 해 주세요</b><ul style="margin:8px 0 0;padding-left:20px;color:var(--sub);font-size:14px">' +
+    '<li>최근 1년 동안 <b>실제로 한 일</b>을 기준으로 골라 주세요. 해볼 기회가 없었던 업무는 <b>없음·미경험</b>으로 두면 되고, 감점이 아니에요.</li>' +
+    '<li>업무별 수준을 고르면 그 업무의 세부 문항이 열려요. 경험 없는 업무의 세부 문항은 나오지 않아요.</li>' +
+    '<li>입력하는 대로 자동 저장돼요. 중간에 닫았다가 같은 링크로 다시 열면 이어서 쓸 수 있어요.</li>' +
+    '<li>응답은 파트장·팀장만 보고, 평가 결과는 따로 공개하지 않아요. 걸리는 시간은 15~20분쯤이에요.</li>' + (B.due ? '<li><b>' + esc(B.due) + '까지</b> 제출해 주세요. 제출한 뒤에도 마감 전까지 고칠 수 있어요.</li>' : '') + '</ul>' +
+    '<div style="margin-top:12px">' + legend() + '</div></div>';
+
+  // 1 기본 정보
+  h += '<div class="sec"><div class="hd"><span class="n">1</span><h2>기본 정보</h2></div><p class="ds">선택 사항이에요.</p><div class="card"><div class="grid2">' +
+    inp('self', 'info.joined', '입사 연월', '예) 2023-03', d.info.joined) +
+    inp('self', 'info.career', '방송 제작 경력 (전 직장 포함)', '예) 4년', d.info.career) + '</div>' +
+    inp('self', 'info.main', '요즘 가장 많이 맡는 업무', '예) 해외축구 부조 메인 연출, 쇼츠', d.info.main) + '</div></div>';
+
+  // 2 업무 범위
+  h += '<div class="sec"><div class="hd"><span class="n">2</span><h2>업무 범위 — 어디까지 할 수 있나요</h2></div><p class="ds">업무마다 지금 내 수준을 고르고, 해본 업무는 얼마나 자주 하는지와 세부 문항을 체크해 주세요.</p>';
+  bk.roles.forEach(r => { h += roleCard(r, d); });
+  h += '</div>';
+
+  // 3 종목
+  h += '<div class="sec"><div class="hd"><span class="n">3</span><h2>종목별로 할 수 있는 업무</h2></div><p class="ds">종목마다 이해도(규칙·흐름을 알고 중계를 어느 수준까지 하는지)를 고르면, 그 종목에서 <b>혼자 할 수 있는 업무</b>를 고르는 칸이 열려요. 안 해본 종목은 비워 두거나 없음.</p><div class="card">';
+  bk.sports.forEach(s => {
+    const st = d.st[s[0]] || {};
+    h += '<div class="spt" id="sp-' + s[0] + '"><div class="row"><div class="q">' + esc(s[1]) + '</div>' + seg('self', 'sp.' + s[0], d.sp[s[0]], OPT_ROLE) +
+      '<label class="chk"><input type="checkbox" data-fk="self" data-p="spf.' + s[0] + '"' + (d.spf[s[0]] ? ' checked' : '') + '>현장 경험</label></div>' +
+      '<div class="tk" style="display:' + (d.sp[s[0]] >= 1 ? 'flex' : 'none') + '"><span>혼자 할 수 있는 업무</span>' +
+      bk.sportTasks.map(t => '<button type="button" class="' + (st[t[0]] ? 'on' : '') + '" data-fk="self" data-tk="st.' + s[0] + '.' + t[0] + '">' + esc(t[1]) + '</button>').join('') + '</div></div>';
+  });
+  h += inp('self', 'txt.sportEtc', '목록에 없는 종목', '예) 탁구 — 부조 LSM 가능', d.txt.sportEtc) + '</div></div>';
+
+  // 4 특수
+  h += '<div class="sec"><div class="hd"><span class="n">4</span><h2>현장·특수 업무 참여 (최근 1년)</h2></div><p class="ds">참여한 것을 모두 체크하고, 맡은 역할을 짧게 적어 주세요.</p><div class="card"><div class="grid2">';
+  bk.special.forEach(s => { h += '<label class="chk" style="padding:4px 0"><input type="checkbox" data-fk="self" data-p="sx.' + s[0] + '"' + (d.sx[s[0]] ? ' checked' : '') + '>' + esc(s[1]) + '</label>'; });
+  h += '</div>' + area('self', 'txt.special', '맡은 역할', '예) ACL 원정 현장 LSM 4경기, 월드컵 JTBC 파견 부조 LSM', d.txt.special, 2) + '</div></div>';
+
+  // 5 툴
+  h += '<div class="sec"><div class="hd"><span class="n">5</span><h2>장비·프로그램 활용</h2></div><p class="ds">쓰지 않는 것은 비워 두거나 없음.</p><div class="card">';
+  bk.tools.forEach(t => { h += '<div class="row"><div class="q">' + esc(t[1]) + '</div>' + seg('self', 'tl.' + t[0], d.tl[t[0]], OPT_ROLE) + '</div>'; });
+  h += '</div></div>';
+
+  // 6~9 영역
+  let n = 6;
+  bk.sections.forEach(s => {
+    const ds = {COM:'모든 업무에 공통으로 필요한 일하는 방식이에요.', TEC:'방송 신호·규격·장비에 대한 이해예요.', LEAD:'판단, 돌발 대응, 후배 지도, 개선 활동이에요. 해당 경험이 없으면 미경험.', AI:'업무에 AI를 써볼 환경이 없었다면 미경험으로 두세요. 불이익은 없어요.'}[s.id];
+    h += '<div class="sec"><div class="hd"><span class="n">' + (n++) + '</span><h2>' + esc(s.name) + '</h2></div><p class="ds">' + ds + '</p><div class="card">';
+    s.items.forEach(it => { h += '<div class="row"><div class="q">' + esc(it[1]) + '</div>' + seg('self', 'it.' + it[0], d.it[it[0]], OPT_ITEM) + '</div>'; });
+    h += '</div></div>';
+  });
+
+  // 서술
+  h += '<div class="sec"><div class="hd"><span class="n">' + n + '</span><h2>근거와 바람</h2></div><p class="ds">평가자가 판단할 때 가장 많이 보는 칸이에요. 짧게라도 구체적으로 적어 주세요.</p><div class="card">' +
+    '<div id="g-txt-best1">' + area('self', 'txt.best1', '최근 1년 대표 업무 ① <small>(필수) 무엇을 · 내 역할 · 결과</small>', '예) 2026 K리그 시즌 부조 메인 연출 30경기 — 단독 연출, 큰 사고 없이 진행', d.txt.best1, 2) + '</div>' +
+    area('self', 'txt.best2', '대표 업무 ②', '', d.txt.best2, 2) +
+    area('self', 'txt.best3', '대표 업무 ③', '', d.txt.best3, 2) +
+    area('self', 'txt.strength', '내가 생각하는 나의 강점', '', d.txt.strength, 2) +
+    area('self', 'txt.weak', '보완하고 싶은 점', '', d.txt.weak, 2) +
+    area('self', 'txt.want', '앞으로 맡고 싶은 업무', '예) 현장 HB 메인 연출에 도전하고 싶음', d.txt.want, 2) +
+    area('self', 'txt.edu', '필요한 교육·지원', '예) LSM 장비 심화 교육, 현장 연출 보조 기회', d.txt.edu, 2) + '</div></div>';
+
+  h += '</div>' + submitBar('self');
+  app.innerHTML = h; afterRender('self');
+}
+function roleCard(r, d){
+  const v = d.lv[r.id], open = v >= 1;
+  let h = '<div class="role" id="role-' + r.id + '"><div class="rh"><div class="rn">' + esc(r.name) + '<small>' + esc(r.desc) + '</small></div>' + seg('self', 'lv.' + r.id, v, OPT_ROLE) + '</div>';
+  h += '<div class="opn" style="display:' + (open ? 'block' : 'none') + '"><div class="fqr">얼마나 자주? ' + seg('self', 'fq.' + r.id, d.fq[r.id], OPT_FQ, 'fq') + '</div></div>';
+  if (r.always) h += '<div class="fqr" style="margin-top:8px">해본 적이 없어도 아래 문항에 모두 답해 주세요. 모르는 건 미경험.</div>';
+  h += '<div class="det" style="display:' + (open || r.always ? 'block' : 'none') + '">' + r.items.map(it => '<div class="row"><div class="q">' + esc(it[1]) + '</div>' + seg('self', 'it.' + it[0], d.it[it[0]], OPT_ITEM) + '</div>').join('') + '</div></div>';
+  return h;
+}
+function inp(fk, p, lb, ph, v){ return '<div><label class="f">' + lb + '</label><input type="text" data-fk="' + fk + '" data-p="' + p + '" placeholder="' + esc(ph) + '" value="' + esc(v || '') + '"></div>'; }
+function area(fk, p, lb, ph, v, rows){ return '<label class="f">' + lb + '</label><textarea data-fk="' + fk + '" data-p="' + p + '" rows="' + (rows || 3) + '" placeholder="' + esc(ph) + '">' + esc(v || '') + '</textarea>'; }
+function submitBar(fk){
+  const f = forms[fk];
+  return '<div class="sub"><div class="in"><div class="m" id="subm"></div><button class="btn p" id="subbtn" data-submit="' + fk + '">' + (f.status === '제출' ? '다시 제출' : '제출하기') + '</button></div></div>';
+}
+
+/* ---------- 평가자 화면 ---------- */
+function evReq(fk){
+  const f = forms[fk], t = tgt(f.target), bk = BK[t.person.domain], out = [];
+  bk.roles.forEach(r => out.push(['g-lv-' + r.id, isNum(f.data.lv[r.id])]));
+  bk.sections.forEach(s => out.push(['g-sec-' + s.id, isNum(f.data.sec[s.id])]));
+  return out;
+}
+function avg(a){ const v = a.filter(x => isNum(x) && x > 0); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; }
+function renderEval(fk){
+  const f = forms[fk], t = tgt(f.target), P = t.person, bk = BK[P.domain], d = f.data;
+  const sd = (t.self && t.self.data) || SELF_DEF(), ad = t.r1 ? (t.r1.data || EV_DEF()) : null;
+  ['info','lv','fq','it','sp','spf','st','tl','sx','txt'].forEach(k => { sd[k] = sd[k] || {}; });
+  let h = topbar(P.name + ' · ' + STG[f.stage], P.part + ' · ' + bk.label, true, fk) + '<div class="wrap">';
+  h += '<h1>' + esc(P.name) + ' <span style="font-size:16px;color:var(--sub);font-weight:600">' + esc(P.part) + ' · ' + esc(P.role) + '</span></h1>';
+  h += '<p class="lead">' + STG[f.stage] + ' · 본인 평가 ' + pill(t.self && t.self.status) + (P.r1 && f.stage === 'r2' ? ' · 1차 평가(' + esc(P.r1) + ') ' + pill(t.r1 && t.r1.status) : '') + '</p>';
+  if (!t.self || !t.self.data) h += '<div class="note"><b>아직 본인 평가가 없어요.</b> 본인 응답 없이도 평가할 수 있지만, 응답이 들어온 뒤 보면 더 정확해요.</div>';
+  else if (t.self.status !== '제출') h += '<div class="note"><b>본인이 아직 작성 중이에요.</b> 보이는 내용은 지금까지 저장된 응답이에요.</div>';
+  h += '<div class="card" style="font-size:14px;color:var(--sub)">본인 응답(회색)' + (ad ? '과 1차 평가(보라)' : '') + '를 참고해 <b style="color:var(--ink)">업무별 최종 수준</b>과 <b style="color:var(--ink)">영역 점수</b>를 정해 주세요. 근거 칸에는 실제 사례를 짧게 적어 주세요. 평가 내용은 본인에게 보이지 않아요.<div style="margin-top:10px">' + legend() + '</div></div>';
+
+  // A 업무 범위
+  h += '<div class="sec"><div class="hd"><span class="n">A</span><h2>업무 범위 판정</h2>' +
+    '<button class="btn s" data-fill="self" style="margin-left:auto">빈칸을 본인 수준으로 채우기</button>' + (ad ? '<button class="btn s" data-fill="r1">빈칸을 1차로 채우기</button>' : '') + '</div>' +
+    '<p class="ds">“3 독립 수행” 이상이면 리포트에 <b>단독 가능 업무</b>로 표시돼요.</p>';
+  bk.roles.forEach(r => {
+    const sv = sd.lv[r.id], det = avg(r.items.map(it => sd.it[it[0]]));
+    h += '<div class="role"><div class="rh"><div class="rn">' + esc(r.name) + '<small>' + esc(r.desc) + '</small>' +
+      '<div class="ref"><span>본인 <b>' + (isNum(sv) ? (sv === 0 ? '경험 없음' : sv + ' ' + LVN[sv]) : '–') + '</b>' + (sd.fq[r.id] && sv >= 1 ? ' · ' + esc(sd.fq[r.id]) : '') + (det ? ' · 세부 평균 ' + fmt(det) : '') + '</span>' +
+      (ad ? '<span class="r1">1차 <b>' + (isNum(ad.lv[r.id]) ? (ad.lv[r.id] === 0 ? '경험 없음' : ad.lv[r.id] + ' ' + LVN[ad.lv[r.id]]) : '–') + '</b>' + (ad.why && ad.why[r.id] ? ' · ' + esc(ad.why[r.id]) : '') + '</span>' : '') + '</div></div>' +
+      seg(fk, 'lv.' + r.id, d.lv[r.id], OPT_ROLE) + '</div>' +
+      '<input class="why" type="text" data-fk="' + fk + '" data-p="why.' + r.id + '" placeholder="근거 (예: 11월 K리그 3경기 단독 연출, 돌발 상황 대응 양호)" value="' + esc(d.why[r.id] || '') + '">';
+    if (sv >= 1 || r.always) h += '<button class="tog" data-tog="d-' + r.id + '">본인 세부 응답 보기 ▾</button><div class="ro" id="d-' + r.id + '" style="display:none">' + roList(r.items, sd.it) + '</div>';
+    h += '</div>';
+  });
+  h += '</div>';
+
+  // B 영역 점수
+  h += '<div class="sec"><div class="hd"><span class="n">B</span><h2>영역 점수</h2></div><p class="ds">본인 문항 응답 평균을 참고해 1~5점(0.5 단위)으로 매겨 주세요.</p><div class="card">';
+  const so = '<option value="">선택</option>' + [1,1.5,2,2.5,3,3.5,4,4.5,5].map(x => '<option value="' + x + '">' + x.toFixed(1) + '</option>').join('');
+  bk.sections.forEach(s => {
+    const sa = avg(s.items.map(it => sd.it[it[0]]));
+    const unexp = s.items.filter(it => sd.it[it[0]] === 0).length;
+    h += '<div class="row" style="align-items:flex-start"><div class="q"><b>' + esc(s.name) + '</b><div class="ref"><span>본인 평균 <b>' + fmt(sa) + '</b>' + (unexp ? ' · 미경험 ' + unexp + '개' : '') + '</span>' +
+      (ad ? '<span class="r1">1차 <b>' + (isNum(ad.sec[s.id]) ? fmt(ad.sec[s.id]) : '–') + '</b></span>' : '') + '</div>' +
+      '<button class="tog" data-tog="s-' + s.id + '">본인 문항 응답 보기 ▾</button><div class="ro" id="s-' + s.id + '" style="display:none">' + roList(s.items, sd.it) + '</div></div>' +
+      '<select id="g-sec-' + s.id + '" data-fk="' + fk + '" data-p="sec.' + s.id + '" data-num="1" style="width:110px">' + so.replace('value="' + d.sec[s.id] + '"', 'value="' + d.sec[s.id] + '" selected') + '</select></div>';
+  });
+  h += '</div></div>';
+
+  // C 참고
+  h += '<div class="sec"><div class="hd"><span class="n">C</span><h2>본인 응답 — 종목·장비·특수 업무</h2></div><div class="card">' +
+    '<label class="f">종목 · 혼자 할 수 있는 업무</label>' + sportList(bk, sd) +
+    '<label class="f">장비·프로그램</label>' + chipList(bk.tools, sd.tl) +
+    '<label class="f">현장·특수 업무</label><div class="ro">' + (bk.special.filter(s => sd.sx[s[0]]).map(s => esc(s[1])).join(', ') || '<span class="empty">없음</span>') + (sd.txt.special ? '<div style="margin-top:4px">' + esc(sd.txt.special) + '</div>' : '') + '</div></div></div>';
+
+  // D 서술
+  const tx = sd.txt;
+  h += '<div class="sec"><div class="hd"><span class="n">D</span><h2>본인 서술</h2></div><div class="card">' +
+    [['기본 정보', [sd.info.joined && '입사 ' + sd.info.joined, sd.info.career && '경력 ' + sd.info.career, sd.info.main && '주 업무: ' + sd.info.main].filter(Boolean).join(' · ')],
+     ['대표 업무', [tx.best1, tx.best2, tx.best3].filter(Boolean).map((x, i) => (i + 1) + ') ' + x).join('\n')],
+     ['강점', tx.strength], ['보완점', tx.weak], ['희망 업무', tx.want], ['필요한 교육', tx.edu]]
+      .map(x => '<label class="f">' + x[0] + '</label><div class="ro" style="white-space:pre-wrap">' + (x[1] ? esc(x[1]) : '<span class="empty">비어 있음</span>') + '</div>').join('') + '</div></div>';
+
+  // E 의견
+  h += '<div class="sec"><div class="hd"><span class="n">E</span><h2>' + (f.stage === 'r1' ? '파트장 의견' : '팀장 의견') + '</h2></div><p class="ds">리포트에 그대로 들어가요.' + (ad ? ' 1차 의견은 아래 회색 글씨로 보여요. 비워 두면 1차 의견이 리포트에 쓰여요.' : '') + '</p><div class="card">';
+  [['strength','주요 강점'],['weak','개선이 필요한 점'],['goal','향후 교육·성장 목표'],['owner','교육 담당 · 기한'],['overall', f.stage === 'r1' ? '파트장 종합 의견' : '팀장 종합 의견']].forEach(c => {
+    h += area(fk, 'cm.' + c[0], c[1], ad && ad.cm && ad.cm[c[0]] ? '1차: ' + ad.cm[c[0]] : '', d.cm[c[0]], 2);
+  });
+  h += '</div></div></div>' + submitBar(fk);
+  app.innerHTML = h; afterRender(fk);
+}
+function roList(items, m){
+  return items.map(it => { const v = m[it[0]]; return '<div class="row"><div class="q">' + esc(it[1]) + '</div><div class="v">' + (isNum(v) ? (v === 0 ? '미경험' : v) : '–') + '</div></div>'; }).join('');
+}
+function sportList(bk, sd){
+  const xs = bk.sports.filter(x => sd.sp[x[0]] >= 1);
+  let h = xs.length ? '<div class="ro">' + xs.map(x => { const st = sd.st[x[0]] || {}; const tk = bk.sportTasks.filter(t => st[t[0]]).map(t => t[1]);
+    return '<div class="row"><div class="q"><b style="color:var(--ink)">' + esc(x[1]) + '</b> ' + sd.sp[x[0]] + (sd.spf[x[0]] ? ' · 현장 경험' : '') + '<small>' + (tk.length ? esc(tk.join(', ')) : '고른 업무 없음') + '</small></div></div>'; }).join('') + '</div>' : '<div class="empty">없음</div>';
+  if (sd.txt.sportEtc) h += '<div class="ro">기타: ' + esc(sd.txt.sportEtc) + '</div>';
+  return h;
+}
+function chipList(list, m, field){
+  const xs = list.filter(x => m[x[0]] >= 1);
+  if (!xs.length) return '<div class="empty">없음</div>';
+  return '<div class="ref">' + xs.map(x => '<span>' + esc(x[1]) + ' <b>' + m[x[0]] + '</b>' + (field && field[x[0]] ? ' · 현장' : '') + '</span>').join('') + '</div>';
+}
+
+/* ---------- 진행률·제출 ---------- */
+function reqOf(fk){ return fk === 'self' ? selfReq() : evReq(fk); }
+function paintProg(fk){
+  const r = reqOf(fk), done = r.filter(x => x[1]).length, el = document.getElementById('prog');
+  if (el) el.style.width = (r.length ? done / r.length * 100 : 100) + '%';
+  const m = document.getElementById('subm'), f = forms[fk];
+  if (m) m.innerHTML = '필수 ' + done + ' / ' + r.length + (f.status === '제출' ? ' · <b style="color:var(--ok)">제출됨 ' + esc(String(f.submitted).slice(5,16)) + '</b> · 마감 전까지 고칠 수 있어요' : '');
+  if (f.tried) r.forEach(x => { const e = document.getElementById(x[0]); if (e) e.classList.toggle('miss', !x[1]); });
+}
+function afterRender(fk){ paintProg(fk); }
+async function submit(fk){
+  const f = forms[fk], r = reqOf(fk), miss = r.filter(x => !x[1]);
+  f.tried = true; paintProg(fk);
+  if (miss.length){
+    const e = document.getElementById(miss[0][0]);
+    if (e){ e.scrollIntoView({behavior:'smooth', block:'center'}); }
+    toast('아직 고르지 않은 칸이 ' + miss.length + '개 있어요 (빨간 테두리)');
+    return;
+  }
+  const btn = document.getElementById('subbtn'); btn.disabled = true; btn.textContent = '제출 중…';
+  try {
+    await save(fk, true);
+    toast(fk === 'self' ? '제출했어요. 고맙습니다!' : '평가를 제출했어요.');
+    if (fk !== 'self' && hasHome) go('home'); else render();
+  } catch (e) {
+    toast('제출하지 못했어요: ' + (e && e.message || e)); btn.disabled = false; btn.textContent = '제출하기';
+  }
+}
+
+/* ---------- 홈 ---------- */
+let tab = 'mine';
+function renderHome(){
+  let h = topbar(B.title, ME.name + ' · ' + ME.role, false) + '<div class="wrap">';
+  h += '<h1>' + esc(ME.name) + '님, 안녕하세요</h1><p class="lead">' + esc(ME.part) + ' · ' + esc(ME.role) + ' · 평가 기간 ' + esc(B.period) + (B.targets.length && !B.admin && B.dueEval ? ' · 파트원 평가 마감 ' + esc(B.dueEval) : '') + '</p>';
+  if (B.admin){
+    h += '<div class="tabs">' + [['mine','평가할 사람'],['status','진행 현황'],['matrix','업무 매트릭스'],['reports','리포트']].map(x => '<button class="' + (tab === x[0] ? 'on' : '') + '" data-tab="' + x[0] + '">' + x[1] + '</button>').join('') +
+      '<button class="btn g s" data-refresh="1" style="margin-left:auto">↻ 새로고침</button></div>';
+    if (tab === 'status') h += statusView(); else if (tab === 'matrix') h += matrixView(); else if (tab === 'reports') h += reportsList(); else h += mineView();
+  } else h += mineView();
+  h += '</div>';
+  app.innerHTML = h;
+}
+function mineView(){
+  let h = '';
+  if (ME.self){
+    const f = forms.self;
+    h += '<div class="card"><div class="list"><div class="it"><div class="nm">내 본인 평가<small>' + esc(BK[ME.domain].label) + '</small></div>' + pill(f.status) + '<button class="btn p s" data-go="self">' + (f.status ? '이어서 하기' : '시작하기') + '</button></div></div></div>';
+  }
+  const groups = {};
+  B.targets.forEach(t => { (groups[t.person.part] = groups[t.person.part] || []).push(t); });
+  Object.keys(groups).forEach(g => {
+    h += '<div class="sec"><div class="hd"><h2>' + esc(g) + '</h2><span class="pill">' + groups[g].length + '명</span></div><div class="card list">';
+    groups[g].forEach(t => {
+      const fk = t.stage + ':' + t.person.name, f = forms[fk];
+      h += '<div class="it"><div class="nm">' + esc(t.person.name) + '<small>' + esc(t.person.role) + ' · ' + STG[t.stage] + '</small></div>' +
+        '<span class="pill">본인</span>' + pill(t.self && t.self.status) + (t.stage === 'r2' && t.person.r1 ? '<span class="pill">1차</span>' + pill(t.r1 && t.r1.status) : '') +
+        '<span class="pill">내 평가</span>' + pill(f.status) +
+        '<button class="btn s ' + (f.status === '제출' ? '' : 'p') + '" data-ev="' + esc(fk) + '">평가</button></div>';
+    });
+    h += '</div></div>';
+  });
+  if (!ME.self && !B.targets.length) h += '<div class="card empty">할 일이 없어요.</div>';
+  return h;
+}
+function statusView(){
+  const S = B.summaries;
+  const cnt = k => S.filter(s => s.status[k] === '제출').length;
+  const selfN = S.filter(s => s.selfOn).length, r1N = S.filter(s => s.r1).length, r2N = S.filter(s => s.r2).length;
+  let h = '<div class="note">본인 평가 제출 <b>' + cnt('self') + ' / ' + selfN + '</b> · 1차 평가 <b>' + cnt('r1') + ' / ' + r1N + '</b> · 팀장 평가 <b>' + cnt('r2') + ' / ' + r2N + '</b>. 숫자는 저장된 응답 기준이며, 종합 점수는 회사 등급과 무관한 참고 지표예요.</div>';
+  h += '<div class="scroll"><table class="t"><tr><th>이름</th><th>파트</th><th class="c">본인</th><th class="c">1차</th><th class="c">팀장</th><th class="c">종합</th><th>참고 레벨</th><th class="c">단독 가능 업무</th><th></th></tr>';
+  S.forEach(s => {
+    h += '<tr><td><b>' + esc(s.name) + '</b></td><td>' + esc(s.part) + '</td><td class="c">' + (s.selfOn ? pill(s.status.self) : '<span class="pill">대상 아님</span>') + '</td><td class="c">' + (s.r1 ? pill(s.status.r1) : '–') +
+      '</td><td class="c">' + (s.r2 ? pill(s.status.r2) : '–') + '</td><td class="c"><b>' + (s.total == null ? '–' : fmt(s.total)) + '</b></td><td>' + esc(s.level || '–') + '</td><td class="c">' + s.counts.indep + '</td><td>' +
+      (s.selfOn ? '<button class="btn s" data-rp="' + esc(s.name) + '">리포트</button>' : '') + '</td></tr>';
+  });
+  return h + '</table></div>';
+}
+function matrixView(){
+  let h = '<p class="ds" style="margin-top:12px">업무별 최종 수준(팀장 → 1차 → 본인 순으로 있는 값). 3 이상이 단독 가능.</p>';
+  ['PD','CG'].forEach(dm => {
+    const ss = B.summaries.filter(s => s.domain === dm && s.selfOn); if (!ss.length) return;
+    h += '<div class="sec"><div class="hd"><h2>' + esc(BK[dm].label) + '</h2></div><div class="scroll"><table class="t mx"><tr><th>업무</th>' + ss.map(s => '<th class="c">' + esc(s.name) + '<br><span style="font-weight:400">' + esc(s.part) + '</span></th>').join('') + '<th class="c">단독 가능 인원</th></tr>';
+    BK[dm].roles.forEach((r, i) => {
+      const n = ss.filter(s => s.roles[i].fin >= 3).length;
+      h += '<tr><td>' + esc(r.name) + '</td>' + ss.map(s => '<td class="c">' + lvBadge(s.roles[i].fin) + '</td>').join('') + '<td class="c"><b' + (n <= 1 ? ' style="color:var(--bad)"' : '') + '>' + n + '</b></td></tr>';
+    });
+    h += '</table></div></div>';
+  });
+  h += '<p class="ds">단독 가능 인원이 1명 이하인 업무는 빨간색이에요. 대체 인력 계획이 필요한 업무예요.</p>';
+  ['PD','CG'].forEach(dm => {
+    const ss = B.summaries.filter(s => s.domain === dm && s.selfOn); if (!ss.length) return;
+    const T = BK[dm].sportTasks;
+    h += '<div class="sec"><div class="hd"><h2>종목별로 혼자 할 수 있는 사람 · ' + esc(BK[dm].label) + '</h2></div><p class="ds">본인 응답 기준이에요. 칸의 숫자는 인원, 이름은 그 사람들이에요.</p><div class="scroll"><table class="t sx"><tr><th>종목</th>' + T.map(t => '<th>' + esc(t[1]) + '</th>').join('') + '</tr>';
+    BK[dm].sports.forEach((sp, i) => {
+      h += '<tr><td><b>' + esc(sp[1].replace(/ \(.*\)/, '')) + '</b></td>' + T.map(t => { const ns = ss.filter(s => s.sports[i] && s.sports[i].tk && s.sports[i].tk.indexOf(t[0]) >= 0).map(s => s.name);
+        return '<td>' + (ns.length ? '<b' + (ns.length <= 1 ? ' style="color:var(--bad)"' : '') + '>' + ns.length + '</b> <span class="nm2">' + esc(ns.join(', ')) + '</span>' : '<span style="color:#ccc">0</span>') + '</td>'; }).join('') + '</tr>';
+    });
+    h += '</table></div></div>';
+  });
+  return h;
+}
+function reportsList(){
+  const ss = B.summaries.filter(s => s.selfOn);
+  let h = '<div class="rp-tools"><button class="btn p" data-rpall="1">전체 리포트 보기·인쇄 (' + ss.length + '장)</button><span class="ds">인쇄 창에서 “PDF로 저장”을 고르면 파일로 받을 수 있어요.</span></div><div class="card list">';
+  ss.forEach(s => { h += '<div class="it"><div class="nm">' + esc(s.name) + '<small>' + esc(s.part) + '</small></div>' + pill(s.status.r2, '팀장 미평가') + '<button class="btn s" data-rp="' + esc(s.name) + '">보기</button></div>'; });
+  return h + '</div>';
+}
+
+/* ---------- 리포트 ---------- */
+const JUD = v => v >= 4 ? ['j4','단독·지도 가능'] : v >= 3 ? ['j3','단독 가능'] : v >= 2 ? ['j2','지원 필요'] : ['j1','교육 단계'];
+function dots(v){ let h = '<span class="dots">'; for (let i = 1; i <= 5; i++) h += '<i class="' + (v >= i ? 'on' : '') + '"></i>'; return h + '</span>'; }
+function cut(s, n){ s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+function report(s){
+  const bk = BK[s.domain], A = s.area, W = B.weights;
+  const fqRank = {'주력':0,'자주':1,'가끔':2};
+  const exp = s.roles.filter(r => r.fin >= 1).sort((a, b) => b.fin - a.fin || (fqRank[a.fq] == null ? 9 : fqRank[a.fq]) - (fqRank[b.fq] == null ? 9 : fqRank[b.fq]));
+  const none = s.roles.filter(r => !(r.fin >= 1));
+  const main = s.roles.filter(r => r.fq === '주력' || r.fq === '자주').sort((a, b) => fqRank[a.fq] - fqRank[b.fq]);
+  const how = s.status.r2 === '제출' ? '본인 → ' + (s.r1 ? '파트장 → ' : '') + '팀장 확정' : s.status.r1 === '제출' ? '본인 → 파트장 (팀장 확정 전)' : '본인 응답 기준 (평가 진행 중)';
+  let h = '<div class="page"><div class="pin"><div class="ph"><div><div class="k">TRULIVE 제작팀 · 개인 역량 리포트</div><div class="nm">' + esc(s.name) + '<small>' + esc(s.part) + ' · ' + esc(bk.label) + '</small></div></div>' +
+    '<div class="meta">평가 기간 ' + esc(B.period) + '<br>평가 방식 ' + esc(how) + (s.info.career ? '<br>제작 경력 ' + esc(s.info.career) : '') + '</div></div>';
+  const rows = [['공통 업무', A.com, W.com], ['핵심 직무', A.core, W.core], ['판단·리더십', A.lead, W.lead], ['확장 직무', A.ext, W.ext], ['AI 직무', A.ai, W.ai]];
+  h += '<div class="ov"><div class="score"><div class="v">' + (s.total == null ? '–' : fmt(s.total)) + '<small> /100</small></div><div class="l">' + esc(s.level || '평가 진행 중') + '</div><div class="x">참고 지표 · 회사 등급과 무관</div></div><div class="ar">' +
+    rows.map(r => '<div>' + r[0] + '</div><div class="b"><i style="width:' + (r[1] == null ? 0 : Math.min(100, r[1] / r[2] * 100)) + '%"></i></div><div class="n">' + (r[1] == null ? '–' : fmt(r[1])) + '<small> /' + r[2] + '</small></div>').join('') + '</div></div>';
+  h += '<h3>맡고 있는 업무<small>본인 응답 기준 빈도</small></h3><div class="chips">' + (main.length ? main.map(r => '<span>' + esc(r.name) + ' <b>' + esc(r.fq) + '</b></span>').join('') : '<span class="none">응답 없음</span>') +
+    (s.shoot ? '<span style="background:#f3f1ec">' + esc(s.shoot) + '</span>' : '') + '</div>';
+  h += '<h3>할 수 있는 업무 · 업무별 수행 능력<small>최종 수준 1~5 · 3 이상 단독 가능 · 괄호는 본인/1차/팀장</small></h3>';
+  if (!exp.length) h += '<div class="none">응답 없음</div>';
+  else h += '<div class="rg">' + exp.map(r => { const j = JUD(r.fin);
+    return '<div class="rr"><span class="rn2">' + esc(r.name) + '</span>' + dots(r.fin) + '<b class="rv">' + r.fin + '</b><span class="jud ' + j[0] + '">' + j[1] + '</span><span class="rt">(' + [r.self, r.r1, r.r2].map(v => v == null ? '–' : v).join('/') + ')</span></div>'; }).join('') + '</div>';
+  if (none.length) h += '<div class="none" style="margin-top:1.2mm">경험 없음: ' + none.map(r => esc(r.name)).join(', ') + '</div>';
+  const whys = exp.filter(r => r.why).slice(0, 3);
+  if (whys.length) h += '<div class="whys">' + whys.map(r => '<div><b>' + esc(r.name.replace(/ \(.*\)/, '')) + '</b> ' + esc(cut(r.why, 85)) + '</div>').join('') + '</div>';
+  h += '<div class="tw"><div><h3>공통·기술·리더십·AI<small>5점 만점</small></h3><table><tr><th>영역</th><th class="c">본인</th><th class="c">최종</th></tr>' +
+    s.secs.map(x => '<tr><td>' + esc(x.name) + '</td><td class="c">' + fmt(x.self) + '</td><td class="c"><b>' + fmt(x.fin) + '</b></td></tr>').join('') + '</table>' +
+    (s.gap ? '<div class="none" style="margin-top:1.2mm">본인 인식 차이(업무 수준 평균): 본인 ' + fmt(s.gap.self) + ' · 평가 ' + fmt(s.gap.fin) + ' → ' + (Math.abs(s.gap.self - s.gap.fin) < 0.3 ? '대체로 일치' : s.gap.self > s.gap.fin ? '본인이 ' + fmt(s.gap.self - s.gap.fin) + ' 높게 봄' : '본인이 ' + fmt(s.gap.fin - s.gap.self) + ' 낮게 봄') + '</div>' : '') + '</div>' +
+    '<div><h3>종목별 가능 업무 · 현장·특수 · 장비</h3><div class="spl">' + (spLines(s) || '<span class="none">종목 응답 없음</span>') + (s.sportEtc ? '<div><b>기타</b> ' + esc(cut(s.sportEtc, 60)) + '</div>' : '') + '</div>' +
+    '<div class="kv"><b>현장·특수</b> ' + (s.special.length ? esc(s.special.join(', ')) : '없음') + '</div>' +
+    '<div class="kv"><b>장비·툴(3+)</b> ' + (esc(s.tools.filter(x => x.lv >= 3).map(x => x.name + ' ' + x.lv).join(', ')) || '없음') + '</div></div></div>';
+  const best = [s.txt.best1, s.txt.best2, s.txt.best3].filter(Boolean);
+  h += '<h3>최근 1년 대표 업무<small>본인 작성</small></h3><div class="box" style="min-height:0">' + (best.length ? best.map((x, i) => (i + 1) + ') ' + esc(cut(x, 80))).join('\n') : '<span class="none">작성 없음</span>') + '</div>';
+  const c = s.cm;
+  h += '<div class="tw" style="margin-top:2.5mm"><div class="box"><span class="lb">주요 강점</span>' + esc(cut(c.strength || s.txt.strength, 110)) + '</div><div class="box"><span class="lb">개선 필요</span>' + esc(cut(c.weak || s.txt.weak, 110)) + '</div></div>';
+  h += '<div class="tw" style="margin-top:2mm"><div class="box"><span class="lb">향후 교육·성장 목표' + (s.txt.want ? ' · 본인 희망: ' + esc(cut(s.txt.want, 30)) : '') + '</span>' + esc(cut(c.goal || s.txt.edu, 110)) + '</div><div class="box"><span class="lb">교육 담당 · 기한</span>' + esc(cut(c.owner, 90)) + '</div></div>';
+  if (s.r1) h += '<div class="box" style="margin-top:2mm"><span class="lb">파트장 의견 (' + esc(s.r1) + ')</span>' + esc(cut(s.cm1.overall, 170)) + '</div>';
+  h += '<div class="box" style="margin-top:2mm"><span class="lb">팀장 종합 의견' + (s.r2 ? ' (' + esc(s.r2) + ')' : '') + '</span>' + esc(cut(s.cm2.overall, 230)) + '</div>';
+  h += '</div><div class="ft"><span>개인 역량 파악·교육 계획용 내부 자료 · 본인 비공개</span><span>점수: 공통 20 · 핵심 직무 40 · 판단·리더십 15 · 확장 10 · AI 15</span></div></div>';
+  return h;
+}
+function spLines(s){
+  const xs = s.sports.filter(x => x.lv >= 1).sort((a, b) => b.tasks.length - a.tasks.length || b.lv - a.lv);
+  const top = xs.slice(0, 6), rest = xs.slice(6);
+  return top.map(x => '<div><b>' + esc(x.name.replace(/ \(.*\)/, '')) + ' ' + x.lv + (x.field ? '·현장' : '') + '</b> ' +
+    (x.tasks.length ? esc(cut(x.tasks.join(', '), 34)) : '<span class="none">업무 선택 없음</span>') + '</div>').join('') +
+    (rest.length ? '<div class="none">그 밖에: ' + rest.map(x => esc(x.name.replace(/ \(.*\)/, '')) + ' ' + x.lv).join(', ') + '</div>' : '');
+}
+function fitPages(){
+  document.querySelectorAll('.page').forEach(pg => {
+    const pin = pg.querySelector('.pin'), cs = getComputedStyle(pg);
+    const avail = pg.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const fits = z => { pin.style.zoom = z; return pin.getBoundingClientRect().height <= avail; };
+    if (fits(1)) return;
+    let lo = 0.55, hi = 1;
+    for (let i = 0; i < 9; i++){ const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
+    fits(lo);
+  });
+}
+function renderReports(names){
+  const ss = B.summaries.filter(s => names.indexOf(s.name) >= 0);
+  let h = topbar(names.length > 1 ? '전체 리포트 ' + ss.length + '장' : names[0] + ' 리포트', '', true) + '<div class="wrap" style="max-width:none">';
+  h += '<div class="rp-tools" style="max-width:860px;margin:16px auto"><button class="btn p" data-print="1">인쇄 · PDF 저장</button><span class="ds">A4 세로, 1인 1장. 인쇄 창에서 “배경 그래픽”을 켜면 색이 함께 나와요.</span></div><div class="pscale">' + ss.map(report).join('') + '</div></div>';
+  app.innerHTML = h; fitPages();
+}
+
+/* ---------- 라우팅·이벤트 ---------- */
+let V = {v: hasHome ? 'home' : 'self'};
+function go(v, extra){ V = Object.assign({v: v}, extra || {}); render(); window.scrollTo(0, 0); }
+function render(){
+  if (V.v === 'self') renderSelf();
+  else if (V.v === 'ev') renderEval(V.fk);
+  else if (V.v === 'rp') renderReports(V.names);
+  else renderHome();
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.p && b.dataset.fk){
+    const fk = b.dataset.fk, f = forms[fk], p = b.dataset.p;
+    let v = b.dataset.v; v = isNaN(Number(v)) ? v : Number(v);
+    const cur = getP(f.data, p);
+    setP(f.data, p, cur === v ? undefined : v);
+    const g = b.parentElement; g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b && cur !== v));
+    if (fk === 'self' && p.indexOf('lv.') === 0){
+      const card = document.getElementById('role-' + p.slice(3)); const nv = getP(f.data, p);
+      const rr = BK[ME.domain].roles.find(x => x.id === p.slice(3));
+      if (card){ card.querySelector('.opn').style.display = nv >= 1 ? 'block' : 'none'; card.querySelector('.det').style.display = nv >= 1 || (rr && rr.always) ? 'block' : 'none'; }
+      if (nv === 0) setP(f.data, 'fq.' + p.slice(3), undefined);
+    }
+    if (fk === 'self' && p.indexOf('sp.') === 0){ const box = document.querySelector('#sp-' + p.slice(3) + ' .tk'); if (box) box.style.display = getP(f.data, p) >= 1 ? 'flex' : 'none'; }
+    queue(fk); paintProg(fk); return;
+  }
+  if (b.dataset.tk && b.dataset.fk){
+    const f = forms[b.dataset.fk], on = !getP(f.data, b.dataset.tk);
+    setP(f.data, b.dataset.tk, on ? true : undefined); b.classList.toggle('on', on); queue(b.dataset.fk); return;
+  }
+  if (b.dataset.go){ if (b.dataset.go === 'home') go('home'); else go(b.dataset.go); return; }
+  if (b.dataset.ev){ go('ev', {fk: b.dataset.ev}); return; }
+  if (b.dataset.submit){ submit(b.dataset.submit); return; }
+  if (b.dataset.tab){ tab = b.dataset.tab; renderHome(); return; }
+  if (b.dataset.rp){ go('rp', {names: [b.dataset.rp]}); return; }
+  if (b.dataset.rpall){ go('rp', {names: B.summaries.filter(s => s.selfOn).map(s => s.name)}); return; }
+  if (b.dataset.print){ window.print(); return; }
+  if (b.dataset.tog){ const el = document.getElementById(b.dataset.tog); const open = el.style.display === 'none'; el.style.display = open ? 'block' : 'none'; b.textContent = b.textContent.replace(open ? '▾' : '▴', open ? '▴' : '▾'); return; }
+  if (b.dataset.fill){
+    const fk = V.fk, f = forms[fk], t = tgt(f.target), src = b.dataset.fill === 'self' ? ((t.self && t.self.data) || {}) : ((t.r1 && t.r1.data) || {});
+    let n = 0;
+    BK[t.person.domain].roles.forEach(r => { if (!isNum(f.data.lv[r.id]) && isNum((src.lv || {})[r.id])){ f.data.lv[r.id] = src.lv[r.id]; n++; } });
+    if (b.dataset.fill === 'r1') BK[t.person.domain].sections.forEach(s => { if (!isNum(f.data.sec[s.id]) && isNum((src.sec || {})[s.id])){ f.data.sec[s.id] = src.sec[s.id]; n++; } });
+    const y = window.scrollY; renderEval(fk); window.scrollTo(0, y); queue(fk); toast(n + '칸을 채웠어요. 다른 칸은 그대로예요.'); return;
+  }
+  if (b.dataset.refresh){
+    b.disabled = true; b.textContent = '불러오는 중…';
+    api('refresh').then(nb => {
+      B.summaries = nb.summaries;
+      nb.targets.forEach(nt => { const t = tgt(nt.person.name); if (t){ t.self = nt.self; t.r1 = nt.r1; } });
+      renderHome(); toast('최신 내용으로 바꿨어요.');
+    }).catch(err => { toast('불러오지 못했어요: ' + err.message); renderHome(); });
+  }
+});
+function onField(e){
+  const el = e.target; if (!el.dataset || !el.dataset.p || !el.dataset.fk) return;
+  const fk = el.dataset.fk, f = forms[fk];
+  if (el.type === 'checkbox') setP(f.data, el.dataset.p, el.checked ? true : undefined);
+  else if (el.dataset.num) setP(f.data, el.dataset.p, el.value === '' ? undefined : Number(el.value));
+  else setP(f.data, el.dataset.p, el.value.slice(0, 2000));
+  queue(fk); paintProg(fk);
+}
+app.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA' || e.target.type === 'text') onField(e); });
+app.addEventListener('change', e => { if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') onField(e); });
+
+document.title = B.title + ' · ' + ME.name;
+render();
+}
+</script>
+</body>
+</html>
