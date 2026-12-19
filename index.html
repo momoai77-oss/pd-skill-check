@@ -71,6 +71,7 @@ h2{font-size:18px;margin:0 0 4px;letter-spacing:-.2px}
 .tk{flex-wrap:wrap;gap:6px;align-items:center;padding:0 0 12px}
 .tk span{font-size:12.5px;color:var(--sub);margin-right:4px}
 .tk button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--sub)}
+.seg.ais button{min-width:0;padding:6px 12px;font-size:12.5px;white-space:nowrap}
 .tk button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 .chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer;white-space:nowrap}
 .chk input{width:17px;height:17px;accent-color:var(--acc)}
@@ -203,7 +204,7 @@ const B = BOOT, ME = B.me, BK = B.bank;
 const LVL = [[1,'기초 학습','배우는 중, 혼자 수행은 어려움'],[2,'보조 수행','지시·도움을 받으면 가능'],[3,'독립 수행','일반적인 상황은 혼자 가능'],[4,'숙련 수행','복잡·돌발 상황도 해결, 남을 도움'],[5,'전문가','기준을 만들고 가르치는 수준']];
 const LVN = {0:'경험 없음',1:'기초',2:'보조',3:'독립',4:'숙련',5:'전문가'};
 const STG = {self:'본인 평가', r1:'1차 평가 (파트장)', r2:'2차 평가 (팀장)'};
-const SELF_DEF = () => ({info:{},lv:{},fq:{},it:{},sp:{},spf:{},st:{},tl:{},sx:{},txt:{}});
+const SELF_DEF = () => ({info:{},lv:{},fq:{},it:{},sp:{},spf:{},st:{},tl:{},sx:{},txt:{},lg:{},ait:{},teach:{},learnR:{},learnT:{}});
 const EV_DEF = () => ({lv:{},why:{},sec:{},cm:{}});
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app = document.getElementById('app');
@@ -330,18 +331,38 @@ function renderSelf(){
   h += '</div>' + area('self', 'txt.special', '맡은 역할', '예) ACL 원정 현장 LSM 4경기, 월드컵 JTBC 파견 부조 LSM', d.txt.special, 2) + '</div></div>';
 
   // 5 툴
-  h += '<div class="sec"><div class="hd"><span class="n">5</span><h2>장비·프로그램 활용</h2></div><p class="ds">쓰지 않는 것은 비워 두거나 없음.</p><div class="card">';
-  bk.tools.forEach(t => { h += '<div class="row"><div class="q">' + esc(t[1]) + '</div>' + seg('self', 'tl.' + t[0], d.tl[t[0]], OPT_ROLE) + '</div>'; });
-  h += '</div></div>';
+  h += '<div class="sec"><div class="hd"><span class="n">5</span><h2>프로그램·장비 활용</h2></div><p class="ds">쓰는 것만 수준을 골라 주세요. 쓰지 않는 것은 비워 두면 돼요.</p>';
+  toolGroups(bk.tools).forEach(g => {
+    h += '<div class="card"><label class="f" style="margin-top:0">' + esc(g[0]) + '</label>' + g[1].map(t => '<div class="row"><div class="q">' + esc(t[1]) + '</div>' + seg('self', 'tl.' + t[0], d.tl[t[0]], OPT_ROLE) + '</div>').join('') + '</div>';
+  });
+  h += '<div class="card">' + inp('self', 'txt.toolEtc', '목록에 없는 프로그램·장비', '예) Adobe Express 3, 스트림덱 2', d.txt.toolEtc) + '</div></div>';
 
-  // 6~9 영역
-  let n = 6;
+  // 6 외국어·자격
+  h += '<div class="sec"><div class="hd"><span class="n">6</span><h2>외국어 · 자격·교육</h2></div><p class="ds">선택 사항이에요. 외국어는 1 기초(단어·간단한 표현) ~ 5 통번역 가능 수준으로 골라 주세요.</p><div class="card">' +
+    bk.langs.map(l => '<div class="row"><div class="q">' + esc(l[1]) + '</div>' + seg('self', 'lg.' + l[0], d.lg[l[0]], OPT_ROLE) + '</div>').join('') +
+    inp('self', 'txt.langEtc', '그 밖의 외국어', '예) 포르투갈어 2', d.txt.langEtc) +
+    area('self', 'txt.cert', '자격증 · 교육 이수', '예) 드론 4종, 1종 보통 운전, 2026 사내 LSM 교육 이수', d.txt.cert, 2) + '</div></div>';
+
+  // 7~10 영역
+  let n = 7;
   bk.sections.forEach(s => {
     const ds = {COM:'모든 업무에 공통으로 필요한 일하는 방식이에요.', TEC:'방송 신호·규격·장비에 대한 이해예요.', LEAD:'판단, 돌발 대응, 후배 지도, 개선 활동이에요. 해당 경험이 없으면 미경험.', AI:'업무에 AI를 써볼 환경이 없었다면 미경험으로 두세요. 불이익은 없어요.'}[s.id];
-    h += '<div class="sec"><div class="hd"><span class="n">' + (n++) + '</span><h2>' + esc(s.name) + '</h2></div><p class="ds">' + ds + '</p><div class="card">';
+    h += '<div class="sec"><div class="hd"><span class="n">' + (n++) + '</span><h2>' + esc(s.name) + '</h2></div><p class="ds">' + ds + '</p>';
+    if (s.id === 'AI') h += '<div class="card"><label class="f" style="margin-top:0">업무에 AI를 얼마나 쓰고 있나요?</label>' + seg('self', 'ais', d.ais, bk.aiStages.map(x => [x[0], x[1]]), 'fq ais') +
+      '<label class="f">써 본 AI 도구 <small>(모두 고르기)</small></label>' + chipBox('ait', bk.aiTools, d.ait) +
+      inp('self', 'txt.aiEtc', '목록에 없는 AI 도구', '예) 노션 AI, 수노', d.txt.aiEtc) +
+      area('self', 'txt.aiCase', 'AI로 바꾼 업무 사례 <small>(선택)</small>', '예) 해외 인터뷰 자막을 Whisper+GPT로 초벌 → 작업 시간 절반', d.txt.aiCase, 2) + '</div>';
+    h += '<div class="card">';
     s.items.forEach(it => { h += '<div class="row"><div class="q">' + esc(it[1]) + '</div>' + seg('self', 'it.' + it[0], d.it[it[0]], OPT_ITEM) + '</div>'; });
     h += '</div></div>';
   });
+
+  // 가르치기·배우기
+  h += '<div class="sec"><div class="hd"><span class="n">' + (n++) + '</span><h2>가르치기 · 배우기</h2></div><p class="ds">교육 담당과 교육 계획을 정할 때 써요. 해당하는 것만 골라 주세요.</p><div class="card">' +
+    '<label class="f" style="margin-top:0">다른 사람에게 가르칠 수 있는 업무</label>' + chipBox('teach', bk.roles.map(r => [r.id, r.name]), d.teach) +
+    '<label class="f">앞으로 1년 동안 배우고 싶은 업무</label>' + chipBox('learnR', bk.roles.map(r => [r.id, r.name]), d.learnR) +
+    '<label class="f">배우고 싶은 프로그램·장비</label>' + chipBox('learnT', bk.tools, d.learnT) +
+    inp('self', 'txt.learnEtc', '그 밖에 배우고 싶은 것', '예) 해외 중계 영어 커뮤니케이션', d.txt.learnEtc) + '</div></div>';
 
   // 서술
   h += '<div class="sec"><div class="hd"><span class="n">' + n + '</span><h2>근거와 바람</h2></div><p class="ds">평가자가 판단할 때 가장 많이 보는 칸이에요. 짧게라도 구체적으로 적어 주세요.</p><div class="card">' +
@@ -364,6 +385,8 @@ function roleCard(r, d){
   h += '<div class="det" style="display:' + (open || r.always ? 'block' : 'none') + '">' + r.items.map(it => '<div class="row"><div class="q">' + esc(it[1]) + '</div>' + seg('self', 'it.' + it[0], d.it[it[0]], OPT_ITEM) + '</div>').join('') + '</div></div>';
   return h;
 }
+function toolGroups(tools){ const g = []; tools.forEach(t => { const k = t[2] || '프로그램'; let x = g.find(y => y[0] === k); if (!x) g.push(x = [k, []]); x[1].push(t); }); return g; }
+function chipBox(key, list, m){ m = m || {}; return '<div class="tk" style="display:flex;padding-bottom:4px">' + list.map(t => '<button type="button" class="' + (m[t[0]] ? 'on' : '') + '" data-fk="self" data-tk="' + key + '.' + t[0] + '">' + esc(t[1]) + '</button>').join('') + '</div>'; }
 function inp(fk, p, lb, ph, v){ return '<div><label class="f">' + lb + '</label><input type="text" data-fk="' + fk + '" data-p="' + p + '" placeholder="' + esc(ph) + '" value="' + esc(v || '') + '"></div>'; }
 function area(fk, p, lb, ph, v, rows){ return '<label class="f">' + lb + '</label><textarea data-fk="' + fk + '" data-p="' + p + '" rows="' + (rows || 3) + '" placeholder="' + esc(ph) + '">' + esc(v || '') + '</textarea>'; }
 function submitBar(fk){
@@ -382,7 +405,7 @@ function avg(a){ const v = a.filter(x => isNum(x) && x > 0); return v.length ? v
 function renderEval(fk){
   const f = forms[fk], t = tgt(f.target), P = t.person, bk = BK[P.domain], d = f.data;
   const sd = (t.self && t.self.data) || SELF_DEF(), ad = t.r1 ? (t.r1.data || EV_DEF()) : null;
-  ['info','lv','fq','it','sp','spf','st','tl','sx','txt'].forEach(k => { sd[k] = sd[k] || {}; });
+  ['info','lv','fq','it','sp','spf','st','tl','sx','txt','lg','ait','teach','learnR','learnT'].forEach(k => { sd[k] = sd[k] || {}; });
   let h = topbar(P.name + ' · ' + STG[f.stage], P.part + ' · ' + bk.label, true, fk) + '<div class="wrap">';
   h += '<h1>' + esc(P.name) + ' <span style="font-size:16px;color:var(--sub);font-weight:600">' + esc(P.part) + ' · ' + esc(P.role) + '</span></h1>';
   h += '<p class="lead">' + STG[f.stage] + ' · 본인 평가 ' + pill(t.self && t.self.status) + (P.r1 && f.stage === 'r2' ? ' · 1차 평가(' + esc(P.r1) + ') ' + pill(t.r1 && t.r1.status) : '') + '</p>';
@@ -420,9 +443,12 @@ function renderEval(fk){
   h += '</div></div>';
 
   // C 참고
-  h += '<div class="sec"><div class="hd"><span class="n">C</span><h2>본인 응답 — 종목·장비·특수 업무</h2></div><div class="card">' +
+  h += '<div class="sec"><div class="hd"><span class="n">C</span><h2>본인 응답 — 종목·프로그램·AI·외국어·성장 계획</h2></div><div class="card">' +
     '<label class="f">종목 · 혼자 할 수 있는 업무</label>' + sportList(bk, sd) +
-    '<label class="f">장비·프로그램</label>' + chipList(bk.tools, sd.tl) +
+    '<label class="f">프로그램·장비</label>' + toolGroups(bk.tools).map(g => { const xs = g[1].filter(t => sd.tl[t[0]] >= 1); return xs.length ? '<div class="ref"><span style="background:none;padding-left:0"><b>' + esc(g[0]) + '</b></span>' + xs.map(t => '<span>' + esc(t[1]) + ' <b>' + sd.tl[t[0]] + '</b></span>').join('') + '</div>' : ''; }).join('') + (sd.txt.toolEtc ? '<div class="ro">기타: ' + esc(sd.txt.toolEtc) + '</div>' : '') +
+    '<label class="f">AI 활용</label><div class="ro">' + esc(((bk.aiStages.find(x => x[0] === sd.ais) || [])[1]) || '응답 없음') + (Object.keys(sd.ait).length ? ' · ' + esc(bk.aiTools.filter(t => sd.ait[t[0]]).map(t => t[1]).join(', ')) : '') + (sd.txt.aiEtc ? ' · ' + esc(sd.txt.aiEtc) : '') + (sd.txt.aiCase ? '<div>사례: ' + esc(sd.txt.aiCase) + '</div>' : '') + '</div>' +
+    '<label class="f">외국어 · 자격·교육</label><div class="ro">' + (esc(bk.langs.filter(l => sd.lg[l[0]] >= 1).map(l => l[1] + ' ' + sd.lg[l[0]]).join(', ')) || '외국어 응답 없음') + (sd.txt.langEtc ? ' · ' + esc(sd.txt.langEtc) : '') + (sd.txt.cert ? '<div>' + esc(sd.txt.cert) + '</div>' : '') + '</div>' +
+    '<label class="f">가르칠 수 있는 업무 · 배우고 싶은 것</label><div class="ro">가르치기: ' + (esc(bk.roles.filter(r => sd.teach[r.id]).map(r => r.name).join(', ')) || '없음') + '<br>배우기: ' + (esc(bk.roles.filter(r => sd.learnR[r.id]).map(r => r.name).concat(bk.tools.filter(t => sd.learnT[t[0]]).map(t => t[1])).join(', ')) || '없음') + (sd.txt.learnEtc ? ' · ' + esc(sd.txt.learnEtc) : '') + '</div>' +
     '<label class="f">현장·특수 업무</label><div class="ro">' + (bk.special.filter(s => sd.sx[s[0]]).map(s => esc(s[1])).join(', ') || '<span class="empty">없음</span>') + (sd.txt.special ? '<div style="margin-top:4px">' + esc(sd.txt.special) + '</div>' : '') + '</div></div></div>';
 
   // D 서술
@@ -593,9 +619,14 @@ function report(s){
   h += '<div class="tw"><div><h3>공통·기술·리더십·AI<small>5점 만점</small></h3><table><tr><th>영역</th><th class="c">본인</th><th class="c">최종</th></tr>' +
     s.secs.map(x => '<tr><td>' + esc(x.name) + '</td><td class="c">' + fmt(x.self) + '</td><td class="c"><b>' + fmt(x.fin) + '</b></td></tr>').join('') + '</table>' +
     (s.gap ? '<div class="none" style="margin-top:1.2mm">본인 인식 차이(업무 수준 평균): 본인 ' + fmt(s.gap.self) + ' · 평가 ' + fmt(s.gap.fin) + ' → ' + (Math.abs(s.gap.self - s.gap.fin) < 0.3 ? '대체로 일치' : s.gap.self > s.gap.fin ? '본인이 ' + fmt(s.gap.self - s.gap.fin) + ' 높게 봄' : '본인이 ' + fmt(s.gap.fin - s.gap.self) + ' 낮게 봄') + '</div>' : '') + '</div>' +
-    '<div><h3>종목별 가능 업무 · 현장·특수 · 장비</h3><div class="spl">' + (spLines(s) || '<span class="none">종목 응답 없음</span>') + (s.sportEtc ? '<div><b>기타</b> ' + esc(cut(s.sportEtc, 60)) + '</div>' : '') + '</div>' +
+    '<div><h3>종목·프로그램·AI·외국어·성장 계획</h3><div class="spl">' + (spLines(s) || '<span class="none">종목 응답 없음</span>') + (s.sportEtc ? '<div><b>기타</b> ' + esc(cut(s.sportEtc, 60)) + '</div>' : '') + '</div>' +
     '<div class="kv"><b>현장·특수</b> ' + (s.special.length ? esc(s.special.join(', ')) : '없음') + '</div>' +
-    '<div class="kv"><b>장비·툴(3+)</b> ' + (esc(s.tools.filter(x => x.lv >= 3).map(x => x.name + ' ' + x.lv).join(', ')) || '없음') + '</div></div></div>';
+    '<div class="kv"><b>프로그램(3+)</b> ' + (toolLine(s) || '없음') + '</div>' +
+    '<div class="kv"><b>AI 적용</b> ' + esc(s.ai && s.ai.stageName || '응답 없음') + (s.ai && s.ai.tools.length ? ' · ' + esc(s.ai.tools.slice(0, 4).map(x => x.replace(/ \(.*\)/, '')).join(', ') + (s.ai.tools.length > 4 ? ' 외 ' + (s.ai.tools.length - 4) : '')) : '') + '</div>' +
+    (s.langs && s.langs.length || s.langEtc ? '<div class="kv"><b>외국어</b> ' + esc(s.langs.map(l => l.name + ' ' + l.lv).join(', ') + (s.langEtc ? ' ' + cut(s.langEtc, 30) : '')) + '</div>' : '') +
+    (s.cert ? '<div class="kv"><b>자격·교육</b> ' + esc(cut(s.cert, 45)) + '</div>' : '') +
+    (s.teach && s.teach.length ? '<div class="kv"><b>가르칠 수 있음</b> ' + esc(cut(s.teach.map(x => x.replace(/ \(.*\)/, '')).join(', '), 55)) + '</div>' : '') +
+    (s.learn && s.learn.length || s.learnEtc ? '<div class="kv"><b>배우고 싶음</b> ' + esc(cut(s.learn.map(x => x.replace(/ \(.*\)/, '')).join(', ') + (s.learnEtc ? ' · ' + s.learnEtc : ''), 55)) + '</div>' : '') + '</div></div>';
   const best = [s.txt.best1, s.txt.best2, s.txt.best3].filter(Boolean);
   h += '<h3>최근 1년 대표 업무<small>본인 작성</small></h3><div class="box" style="min-height:0">' + (best.length ? best.map((x, i) => (i + 1) + ') ' + esc(cut(x, 80))).join('\n') : '<span class="none">작성 없음</span>') + '</div>';
   const c = s.cm;
@@ -612,6 +643,10 @@ function spLines(s){
   return top.map(x => '<div><b>' + esc(x.name.replace(/ \(.*\)/, '')) + ' ' + x.lv + (x.field ? '·현장' : '') + '</b> ' +
     (x.tasks.length ? esc(cut(x.tasks.join(', '), 34)) : '<span class="none">업무 선택 없음</span>') + '</div>').join('') +
     (rest.length ? '<div class="none">그 밖에: ' + rest.map(x => esc(x.name.replace(/ \(.*\)/, '')) + ' ' + x.lv).join(', ') + '</div>' : '');
+}
+function toolLine(s){
+  const g = {}; s.tools.filter(t => t.lv >= 3).sort((a, b) => b.lv - a.lv).forEach(t => { (g[t.group] = g[t.group] || []).push(t.name.replace(/ \(.*\)/, '') + ' ' + t.lv); });
+  return esc(cut(Object.keys(g).map(k => k + ': ' + g[k].slice(0, 3).join(', ') + (g[k].length > 3 ? ' 외 ' + (g[k].length - 3) : '')).join(' / '), 150));
 }
 function fitPages(){
   document.querySelectorAll('.page').forEach(pg => {
